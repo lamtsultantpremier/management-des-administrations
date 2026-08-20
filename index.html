@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM — Management des Administrations Publiques</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+  :root{
+    --cream:#f6f2e9;
+    --ink:#1f2a24;
+    --forest:#1f5c3f;
+    --forest-dark:#123b28;
+    --clay:#d9772f;
+    --clay-soft:#f3ddc4;
+    --line:#d8cfb8;
+    --white:#fffdf8;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    line-height:1.5;
+  }
+
+  header.hero{
+    background:
+      linear-gradient(120deg, var(--forest-dark) 0%, var(--forest) 55%, #2c7a52 100%);
+    color:var(--white);
+    padding:64px 24px 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    right:-80px; top:-80px;
+    width:320px; height:320px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(217,119,47,0.35), transparent 70%);
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;
+    left:-60px; bottom:-100px;
+    width:260px; height:260px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
+  }
+  .hero-inner{max-width:880px; margin:0 auto; position:relative; z-index:1;}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:0.78rem;
+    color:var(--clay-soft);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(2rem, 4.2vw, 3.1rem);
+    margin:0 0 14px;
+    line-height:1.08;
+  }
+  .hero-sub{
+    max-width:620px;
+    color:#e7ede6;
+    font-size:1.05rem;
+  }
+  .hero-meta{
+    margin-top:32px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-size:0.9rem;
+  }
+  .hero-meta span{display:block; color:var(--clay-soft); font-weight:600; letter-spacing:.04em; text-transform:uppercase; font-size:0.72rem; margin-bottom:2px;}
+
+  main{max-width:880px; margin:0 auto; padding:48px 24px 100px;}
+
+  nav.toc{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:22px 26px;
+    margin-bottom:56px;
+  }
+  nav.toc h2{
+    font-family:'Fraunces', serif;
+    font-size:1.1rem;
+    margin:0 0 12px;
+    color:var(--forest-dark);
+  }
+  nav.toc ol{margin:0; padding-left:22px; columns:2; column-gap:32px;}
+  nav.toc li{margin-bottom:6px; font-size:0.94rem;}
+  nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px solid transparent;}
+  nav.toc a:hover{border-bottom-color:var(--clay);}
+
+  section.module{
+    margin-bottom:64px;
+    scroll-margin-top:24px;
+  }
+
+  .module-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    border-bottom:2px solid var(--forest);
+    padding-bottom:12px;
+    margin-bottom:28px;
+  }
+  .module-num{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:2.4rem;
+    color:var(--clay);
+    line-height:1;
+  }
+  .module-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.5rem;
+    margin:0;
+    color:var(--forest-dark);
+  }
+
+  .question{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-left:4px solid var(--forest);
+    border-radius:3px;
+    padding:20px 24px 18px;
+    margin-bottom:18px;
+  }
+  .q-num{
+    font-weight:700;
+    color:var(--clay);
+    margin-right:6px;
+  }
+  .q-text{
+    font-size:1.02rem;
+    font-weight:600;
+    margin:0 0 12px;
+    color:var(--ink);
+  }
+  ul.options{
+    list-style:none;
+    margin:0 0 14px;
+    padding:0;
+  }
+  ul.options li{
+    padding:7px 10px 7px 30px;
+    margin-bottom:4px;
+    border-radius:3px;
+    position:relative;
+    font-size:0.96rem;
+    background:#fbf9f4;
+  }
+  ul.options li::before{
+    content:attr(data-letter);
+    position:absolute;
+    left:8px;
+    top:7px;
+    font-weight:700;
+    color:var(--forest);
+    font-size:0.85rem;
+  }
+
+  details.answer{
+    border-top:1px dashed var(--line);
+    padding-top:10px;
+    margin-top:4px;
+  }
+  details.answer summary{
+    cursor:pointer;
+    color:var(--forest-dark);
+    font-weight:600;
+    font-size:0.92rem;
+    list-style:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    user-select:none;
+  }
+  details.answer summary::-webkit-details-marker{display:none;}
+  details.answer summary::before{
+    content:"▸";
+    color:var(--clay);
+    transition:transform .15s ease;
+    font-size:0.8rem;
+  }
+  details.answer[open] summary::before{
+    transform:rotate(90deg);
+  }
+  .answer-box{
+    margin-top:10px;
+    background:var(--clay-soft);
+    border-left:3px solid var(--clay);
+    padding:12px 16px;
+    border-radius:2px;
+    font-size:0.94rem;
+  }
+  .answer-box strong{color:var(--forest-dark);}
+  .page-ref{
+    display:inline-block;
+    margin-top:6px;
+    font-size:0.82rem;
+    color:var(--forest-dark);
+    font-weight:600;
+    background:var(--white);
+    padding:2px 9px;
+    border-radius:20px;
+    border:1px solid var(--forest);
+  }
+
+  footer{
+    text-align:center;
+    padding:30px 24px 60px;
+    color:#7a7362;
+    font-size:0.85rem;
+  }
+
+  @media (max-width:600px){
+    nav.toc ol{columns:1;}
+    .hero-meta{gap:18px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <!-- <div class="eyebrow">CPFAE · Formation en Administration de Base — Catégorie A, Grade A4</div> -->
+    <h1>QCM — Management des<br>Administrations Publiques</h1>
+    <!-- <p class="hero-sub">Un questionnaire à choix multiples couvrant les six modules du support de cours, module par module, du premier au dernier. Chaque question propose une réponse dépliable avec la page de référence dans le support.</p> -->
+    <div class="hero-meta">
+      <!-- <div><span>Modules</span>6</div>
+      <div><span>Questions</span>30</div>
+      <div><span>Session</span>2026</div> -->
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- <nav class="toc">
+    <h2>Sommaire</h2>
+    <ol>
+      <li><a href="#module1">Module 1 — Introduction au management public</a></li>
+      <li><a href="#module2">Module 2 — Niveaux de management et prise de poste</a></li>
+      <li><a href="#module3">Module 3 — Tâches du manager et rôles selon Mintzberg</a></li>
+      <li><a href="#module4">Module 4 — Styles de management et leadership</a></li>
+      <li><a href="#module5">Module 5 — Management d'équipe, motivation, objectifs SMART</a></li>
+      <li><a href="#module6">Module 6 — Délégation, performance, auto-management, conflits</a></li>
+    </ol>
+  </nav> -->
+
+  <!-- ===================== MODULE 1 ===================== -->
+  <section class="module" id="module1">
+    <div class="module-head">
+      <span class="module-num">01</span>
+      <h2>Introduction au management public</h2>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">1.</span> Comment le management est-il défini dans le support de cours ?</p>
+      <ul class="options">
+        <li data-letter="A.">Un ensemble de lois régissant la fonction publique</li>
+        <li data-letter="B.">Un processus d'organisation, de planification, de direction et de contrôle des ressources pour atteindre des objectifs</li>
+        <li data-letter="C.">Une méthode de recrutement des agents de l'État</li>
+        <li data-letter="D.">Un outil de communication interne uniquement</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> Le management est défini comme un processus d'Organisation, de Planification, de Direction et de Contrôle des ressources pour atteindre des objectifs.
+          <div class="page-ref">Page 4</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">2.</span> Quelles sont les deux familles de management distinguées dans le cours ?</p>
+      <ul class="options">
+        <li data-letter="A.">Management public et management privé</li>
+        <li data-letter="B.">Management collectif et management individuel</li>
+        <li data-letter="C.">Management stratégique et management opérationnel</li>
+        <li data-letter="D.">Management formel et management informel</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : C.</strong> Le management stratégique concerne les orientations de long terme, le management opérationnel la mobilisation des ressources à court et moyen terme.
+          <div class="page-ref">Page 5</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">3.</span> À quel niveau de décision correspondent les décisions qui concernent le long terme et toute l'organisation ?</p>
+      <ul class="options">
+        <li data-letter="A.">Décisions opérationnelles</li>
+        <li data-letter="B.">Décisions tactiques</li>
+        <li data-letter="C.">Décisions stratégiques</li>
+        <li data-letter="D.">Décisions de régulation quotidienne</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : C.</strong> Les décisions stratégiques, prises par le Top Manager, concernent le long terme et toute l'organisation.
+          <div class="page-ref">Page 6</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">4.</span> Parmi les propositions suivantes, laquelle N'EST PAS un fondement du management public ?</p>
+      <ul class="options">
+        <li data-letter="A.">Une mission de service public avec obligation de continuité</li>
+        <li data-letter="B.">Un encadrement par des textes réglementaires et administratifs</li>
+        <li data-letter="C.">Un équilibre entre efficacité, équité et redevabilité</li>
+        <li data-letter="D.">Une recherche exclusive du profit financier</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : D.</strong> Les trois fondements cités sont : mission de service public, encadrement réglementaire, équilibre efficacité/équité/redevabilité. La recherche du profit n'est pas un fondement du management public.
+          <div class="page-ref">Page 6</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">5.</span> Quel est le rôle principal du cadre A4/A3 selon le cours ?</p>
+      <ul class="options">
+        <li data-letter="A.">Il définit uniquement la vision stratégique nationale</li>
+        <li data-letter="B.">Il pilote un service ou une unité opérationnelle et représente un relais entre stratégie et exécution</li>
+        <li data-letter="C.">Il négocie les budgets ministériels</li>
+        <li data-letter="D.">Il n'a aucun lien avec la hiérarchie</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> Le cadre A4/A3 pilote un service, met en œuvre les décisions de la hiérarchie, supervise une équipe et représente un relais essentiel entre stratégie et exécution.
+          <div class="page-ref">Page 8</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== MODULE 2 ===================== -->
+  <section class="module" id="module2">
+    <div class="module-head">
+      <span class="module-num">02</span>
+      <h2>Niveaux de management et prise de poste</h2>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">6.</span> Le management tactique correspond à quel type de poste ?</p>
+      <ul class="options">
+        <li data-letter="A.">PDG, DG, DGA</li>
+        <li data-letter="B.">Cadres supérieurs, directeurs, chefs de département</li>
+        <li data-letter="C.">Chefs d'équipe, superviseurs</li>
+        <li data-letter="D.">Stagiaires et agents contractuels</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> Le management tactique regroupe les cadres supérieurs, directeurs et chefs de département, qui traduisent la stratégie en plans opérationnels.
+          <div class="page-ref">Page 13</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">7.</span> Que garantit principalement le management opérationnel ?</p>
+      <ul class="options">
+        <li data-letter="A.">La vision et les grandes orientations</li>
+        <li data-letter="B.">La mise en œuvre des plans d'action</li>
+        <li data-letter="C.">La qualité du service rendu au quotidien</li>
+        <li data-letter="D.">La représentation institutionnelle</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : C.</strong> Le niveau opérationnel garantit la qualité du service rendu, à travers l'exécution et le suivi quotidien.
+          <div class="page-ref">Page 15</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">8.</span> Dans la phase "durant les 30 à 90 premiers jours", quelle étape vient après la phase d'observation ?</p>
+      <ul class="options">
+        <li data-letter="A.">La phase de retraite</li>
+        <li data-letter="B.">La phase de diagnostic (analyse SWOT)</li>
+        <li data-letter="C.">La phase de sanction</li>
+        <li data-letter="D.">La phase de recrutement</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> Après l'observation vient la phase de diagnostic, qui consiste à identifier les forces, faiblesses, opportunités et menaces (SWOT).
+          <div class="page-ref">Page 17</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">9.</span> Quelle erreur doit être évitée lors d'une prise de poste managériale ?</p>
+      <ul class="options">
+        <li data-letter="A.">Écouter les collaborateurs</li>
+        <li data-letter="B.">Clarifier les rôles et attentes</li>
+        <li data-letter="C.">Vouloir tout changer trop vite</li>
+        <li data-letter="D.">Associer l'équipe aux décisions</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : C.</strong> Vouloir tout changer trop vite fait partie des erreurs à éviter, tout comme négliger la culture, imposer sans écouter ou négliger la communication interne.
+          <div class="page-ref">Page 18</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">10.</span> Parmi ces outils, lequel est cité comme aide à la prise de poste ?</p>
+      <ul class="options">
+        <li data-letter="A.">La grille de diagnostic 30-60-90 jours</li>
+        <li data-letter="B.">Le bulletin de salaire</li>
+        <li data-letter="C.">Le registre du courrier</li>
+        <li data-letter="D.">Le plan de circulation des véhicules</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : A.</strong> Les outils d'aide à la prise de poste cités sont : fiche de poste/fonction, guide de passation, grille de diagnostic 30-60-90 jours, plan d'action managérial, tableau de bord de suivi.
+          <div class="page-ref">Page 18</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== MODULE 3 ===================== -->
+  <section class="module" id="module3">
+    <div class="module-head">
+      <span class="module-num">03</span>
+      <h2>Tâches du manager et rôles selon Mintzberg</h2>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">11.</span> Selon Mintzberg, combien de parties fondamentales composent une organisation ?</p>
+      <ul class="options">
+        <li data-letter="A.">3</li>
+        <li data-letter="B.">5</li>
+        <li data-letter="C.">7</li>
+        <li data-letter="D.">10</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> Mintzberg identifie 5 parties : sommet stratégique, ligne hiérarchique, centre opérationnel, technostructure, fonctions de support logistique.
+          <div class="page-ref">Page 22</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">12.</span> Quelle configuration organisationnelle de Mintzberg correspond à l'administration publique ?</p>
+      <ul class="options">
+        <li data-letter="A.">Structure simple</li>
+        <li data-letter="B.">Bureaucratie mécaniste</li>
+        <li data-letter="C.">Adhocratie</li>
+        <li data-letter="D.">Structure divisionnelle</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> La bureaucratie mécaniste, fondée sur la standardisation des procédés par la technostructure, est l'exemple donné pour l'administration publique et l'industrie.
+          <div class="page-ref">Page 22</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">13.</span> Lequel de ces rôles fait partie des rôles INFORMATIONNELS de Mintzberg ?</p>
+      <ul class="options">
+        <li data-letter="A.">Leader</li>
+        <li data-letter="B.">Négociateur</li>
+        <li data-letter="C.">Diffuseur</li>
+        <li data-letter="D.">Entrepreneur</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : C.</strong> Les rôles informationnels sont : surveillant, diffuseur, porte-parole. Leader est interpersonnel ; négociateur et entrepreneur sont décisionnels.
+          <div class="page-ref">Pages 22-23</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">14.</span> Selon Mintzberg, quelle proportion de son temps le manager consacre-t-il à communiquer ?</p>
+      <ul class="options">
+        <li data-letter="A.">20 %</li>
+        <li data-letter="B.">50 %</li>
+        <li data-letter="C.">80 %</li>
+        <li data-letter="D.">100 %, sans autre tâche</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : C.</strong> Les managers communiquent en continu, soit environ 80 % de leur temps, majoritairement à l'oral et de façon informelle.
+          <div class="page-ref">Page 24</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">15.</span> Dans quel rôle décisionnel de Mintzberg s'inscrit la gestion des conflits ?</p>
+      <ul class="options">
+        <li data-letter="A.">Le rôle de "figure de proue"</li>
+        <li data-letter="B.">Le rôle de "régulateur" (gestionnaire de perturbations)</li>
+        <li data-letter="C.">Le rôle de "surveillant"</li>
+        <li data-letter="D.">Le rôle d'"agent de liaison"</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> Réguler les conflits s'inscrit dans le rôle décisionnel de "régulateur de troubles", qui intervient lorsqu'un événement imprévu perturbe l'organisation.
+          <div class="page-ref">Page 25</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">16.</span> Que signifie "faire produire" selon Mintzberg ?</p>
+      <ul class="options">
+        <li data-letter="A.">Agir directement et contribuer soi-même aux résultats</li>
+        <li data-letter="B.">Organiser, encadrer et motiver les autres pour atteindre les objectifs</li>
+        <li data-letter="C.">Ne rien produire du tout</li>
+        <li data-letter="D.">Externaliser toutes les tâches</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> "Faire produire" consiste à organiser, encadrer et motiver les autres pour atteindre les objectifs, à la différence de "produire" qui est l'action directe du manager.
+          <div class="page-ref">Page 27</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== MODULE 4 ===================== -->
+  <section class="module" id="module4">
+    <div class="module-head">
+      <span class="module-num">04</span>
+      <h2>Styles de management et notions de leadership</h2>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">17.</span> Quel style de management correspond à "structurer", centré sur les tâches avec peu de participation ?</p>
+      <ul class="options">
+        <li data-letter="A.">Style participatif</li>
+        <li data-letter="B.">Style directif</li>
+        <li data-letter="C.">Style délégatif</li>
+        <li data-letter="D.">Style persuasif</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> Le style directif structure l'équipe autour de procédures fortes et de peu d'échanges relationnels ; il apporte efficacité immédiate et rapidité.
+          <div class="page-ref">Page 33</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">18.</span> Quelle est la principale différence entre un manager et un leader selon le cours ?</p>
+      <ul class="options">
+        <li data-letter="A.">Le manager atteint des objectifs fixés en s'appuyant sur le potentiel disponible, le leader entraîne ses troupes vers une adhésion enthousiaste</li>
+        <li data-letter="B.">Il n'existe aucune différence entre les deux</li>
+        <li data-letter="C.">Le leader est toujours nommé par la hiérarchie, le manager est toujours élu</li>
+        <li data-letter="D.">Le manager n'a aucune autorité formelle</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : A.</strong> Le manager atteint les objectifs fixés en s'appuyant sur le potentiel dont il dispose, tandis que le leader innove et entraîne ses équipes dans une adhésion enthousiaste.
+          <div class="page-ref">Page 34</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">19.</span> Quel type de leadership favorise une performance élevée et stable même en l'absence du leader ?</p>
+      <ul class="options">
+        <li data-letter="A.">Leadership autocratique</li>
+        <li data-letter="B.">Leadership permissif</li>
+        <li data-letter="C.">Leadership démocratique</li>
+        <li data-letter="D.">Leadership toxique</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : C.</strong> Le leadership démocratique (participatif) favorise une performance élevée et stable, une forte cohésion, même en l'absence du leader.
+          <div class="page-ref">Page 35</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">20.</span> Parmi les qualités d'un leader suivi, laquelle est décrite comme "essentielle pour pouvoir ensuite donner confiance à autrui et transmettre sa vision" ?</p>
+      <ul class="options">
+        <li data-letter="A.">La confiance en soi</li>
+        <li data-letter="B.">L'indifférence</li>
+        <li data-letter="C.">L'improvisation</li>
+        <li data-letter="D.">La rigidité</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : A.</strong> La confiance en soi est essentielle pour pouvoir ensuite donner confiance à autrui et transmettre sa vision et ses idées efficacement.
+          <div class="page-ref">Page 37</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">21.</span> Dans une situation de crise ou d'urgence, quel style managérial est le plus adapté selon le tableau "style et contexte" ?</p>
+      <ul class="options">
+        <li data-letter="A.">Style participatif / délégatif</li>
+        <li data-letter="B.">Style directif / autoritaire</li>
+        <li data-letter="C.">Style coach / accompagnateur uniquement</li>
+        <li data-letter="D.">Aucun style particulier n'est nécessaire</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> En situation de crise ou d'urgence, le style directif/autoritaire est recommandé car le manager doit décider vite et donner des instructions claires.
+          <div class="page-ref">Page 41</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== MODULE 5 ===================== -->
+  <section class="module" id="module5">
+    <div class="module-head">
+      <span class="module-num">05</span>
+      <h2>Management d'équipe, motivation et objectifs SMART</h2>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">22.</span> Sur quoi repose la théorie de Maslow, contrairement à celle de Herzberg ?</p>
+      <ul class="options">
+        <li data-letter="A.">Sur la hiérarchie des besoins humains</li>
+        <li data-letter="B.">Sur les facteurs de réussite, reconnaissance et croissance uniquement</li>
+        <li data-letter="C.">Sur la rémunération exclusivement</li>
+        <li data-letter="D.">Sur la durée du temps de travail</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : A.</strong> La théorie de Maslow est basée sur la hiérarchie des besoins humains, tandis que celle de Herzberg repose sur des facteurs de motivation comme la réussite, la reconnaissance et l'opportunité de croissance.
+          <div class="page-ref">Page 43</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">23.</span> Que signifie le "A" dans un objectif SMART ?</p>
+      <ul class="options">
+        <li data-letter="A.">Ambitieux</li>
+        <li data-letter="B.">Atteignable</li>
+        <li data-letter="C.">Autonome</li>
+        <li data-letter="D.">Approuvé</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> SMART signifie Spécifique, Mesurable, Atteignable, Réaliste, Temporel.
+          <div class="page-ref">Page 43</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">24.</span> Donner du sens au travail et favoriser l'autonomie relèvent de quel type de levier de motivation ?</p>
+      <ul class="options">
+        <li data-letter="A.">Levier de reconnaissance financière</li>
+        <li data-letter="B.">Levier lié au travail lui-même (motivation intrinsèque)</li>
+        <li data-letter="C.">Levier lié au climat de travail uniquement</li>
+        <li data-letter="D.">Levier de développement professionnel uniquement</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> Donner du sens au travail et favoriser l'autonomie sont des leviers liés au travail lui-même, relevant de la motivation intrinsèque.
+          <div class="page-ref">Pages 43-44</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== MODULE 6 ===================== -->
+  <section class="module" id="module6">
+    <div class="module-head">
+      <span class="module-num">06</span>
+      <h2>Délégation, performance, auto-management et conflits</h2>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">25.</span> Comment la performance dans l'administration est-elle définie dans le cours ?</p>
+      <ul class="options">
+        <li data-letter="A.">Uniquement par le respect des horaires</li>
+        <li data-letter="B.">Atteinte des objectifs, qualité du service, utilisation optimale des ressources, satisfaction des usagers et de la hiérarchie</li>
+        <li data-letter="C.">Le volume de dossiers archivés</li>
+        <li data-letter="D.">Le nombre d'agents recrutés</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> La performance publique regroupe l'atteinte des objectifs fixés, la qualité du service public, l'utilisation optimale des ressources et la satisfaction des usagers et de la hiérarchie.
+          <div class="page-ref">Page 47</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">26.</span> Un désaccord né d'un chevauchement de fonctions ou d'un manque de clarté hiérarchique correspond à quel type de conflit ?</p>
+      <ul class="options">
+        <li data-letter="A.">Conflit de valeurs</li>
+        <li data-letter="B.">Conflit interpersonnel</li>
+        <li data-letter="C.">Conflit de rôle</li>
+        <li data-letter="D.">Conflit d'objectifs</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : C.</strong> Le conflit de rôle survient quand les responsabilités ou les limites de fonction ne sont pas claires (ex. deux cadres se disputant la supervision d'un même projet).
+          <div class="page-ref">Page 48</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">27.</span> Quelle est la première étape clé de la gestion constructive d'un conflit ?</p>
+      <ul class="options">
+        <li data-letter="A.">Sanctionner immédiatement les fautifs</li>
+        <li data-letter="B.">Identifier la nature du conflit</li>
+        <li data-letter="C.">Ignorer le conflit en espérant qu'il se résolve seul</li>
+        <li data-letter="D.">Convoquer la hiérarchie supérieure sans délai</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> La première étape consiste à identifier la nature du conflit (relationnel, organisationnel ou stratégique) et à en comprendre les causes profondes.
+          <div class="page-ref">Page 49</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">28.</span> Pour "rester neutre et factuel" en médiation, que doit privilégier le manager ?</p>
+      <ul class="options">
+        <li data-letter="A.">Des mots chargés d'émotion comme "toujours" ou "jamais"</li>
+        <li data-letter="B.">Un langage neutre et des faits observables plutôt que des opinions</li>
+        <li data-letter="C.">Prendre parti pour la personne la plus ancienne</li>
+        <li data-letter="D.">Éviter toute question précise</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> Il faut se baser sur des faits observables, distinguer faits et opinions, et employer un langage neutre plutôt que des mots chargés d'émotion.
+          <div class="page-ref">Page 52</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">29.</span> Pourquoi le suivi post-médiation est-il important ?</p>
+      <ul class="options">
+        <li data-letter="A.">Il n'a aucune utilité une fois l'accord signé</li>
+        <li data-letter="B.">Il permet de prévenir la rechute, renforcer la confiance et consolider la relation professionnelle dans la durée</li>
+        <li data-letter="C.">Il sert uniquement à sanctionner les parties</li>
+        <li data-letter="D.">Il remplace l'étape d'écoute active</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : B.</strong> Le suivi post-médiation permet de s'assurer du respect des engagements, de prévenir la rechute et de consolider durablement la relation professionnelle.
+          <div class="page-ref">Pages 53-54</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <p class="q-text"><span class="q-num">30.</span> Le fait de "représenter officiellement l'organisation lors d'une cérémonie" correspond à quel rôle de Mintzberg ?</p>
+      <ul class="options">
+        <li data-letter="A.">Figure de proue</li>
+        <li data-letter="B.">Répartiteur de ressources</li>
+        <li data-letter="C.">Surveillant</li>
+        <li data-letter="D.">Régulateur de troubles</li>
+      </ul>
+      <details class="answer">
+        <summary>Voir la bonne réponse</summary>
+        <div class="answer-box">
+          <strong>Réponse : A.</strong> Représenter l'organisation lors d'une cérémonie officielle correspond au rôle interpersonnel de "figure de proue".
+          <div class="page-ref">Pages 55-57</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  QCM généré à partir du support de cours « Management des Administrations Publiques » — CPFAE Amadou Gon Coulibaly, Session 2026.
+</footer>
+
+</body>
+</html>
